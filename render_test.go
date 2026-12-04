@@ -864,7 +864,7 @@ func TestTabBarRenders(t *testing.T) {
 	// base is the divider's underside; the bar keeps dividerPad of air below it.
 	slice, beyond := labels[active].rect, bar.Max.X-px(dividerInset)-1
 	base := bar.Max.Y - px(dividerPad)
-	if got, want := pixelAt(img, slice.Min.X+1, base-1), pixelOf(palette[tabAccent]); !near(got, want, 2) {
+	if got, want := pixelAt(img, slice.Min.X+1, base-1), pixelOf(cursorColor); !near(got, want, 2) {
 		t.Errorf("under the active tab is %v, want the underline %v", got, want)
 	}
 	if got, want := pixelAt(img, beyond, base-1), pixelOf(selectionColor); !near(got, want, 2) {
@@ -882,7 +882,7 @@ func TestTabBarRenders(t *testing.T) {
 	}
 	// One pixel above the divider is the underline's alone; the divider is thinner.
 	above := base - px(dividerWidth) - 1
-	if got, want := pixelAt(img, slice.Min.X+1, above), pixelOf(palette[tabAccent]); !near(got, want, 2) {
+	if got, want := pixelAt(img, slice.Min.X+1, above), pixelOf(cursorColor); !near(got, want, 2) {
 		t.Errorf("the underline is %v at y %d, want it thicker than the divider", got, above)
 	}
 	if got, want := pixelAt(img, beyond, above), pixelOf(backgroundRGBA); !near(got, want, 2) {

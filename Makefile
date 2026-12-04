@@ -1,5 +1,7 @@
 .PHONY: test build deb clean
 
+export GOTOOLCHAIN ?= go1.27.3
+
 test:
 	go test -v ./...
 

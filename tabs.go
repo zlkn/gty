@@ -132,13 +132,9 @@ const (
 	barInset   = 2
 
 	// tabUnderline marks the active tab. Drawn over the divider rather than above it,
-	// so the two read as one line.
+	// so the two read as one line, in cursorColor so the tab accent and the cursor stay
+	// in sync.
 	tabUnderline = 3
-
-	// tabAccent indexes the palette for that underline. The theme's red rather than
-	// cursorColor, which defaults to the foreground and so would not be a colour at
-	// all; colors.ansi moves it.
-	tabAccent = 1
 
 	// dividerFade is how far the second row of the divider is pulled towards the
 	// background: the darker line on top, the lighter one under it, so the edge reads
@@ -212,7 +208,7 @@ func layoutBar(tabs []*tab, active int, bar image.Rectangle, cellW, cellH int) (
 		if i == active {
 			fills = append(fills, quad{
 				rect:  image.Rect(slice.Min.X, base-mark, slice.Max.X, base),
-				color: palette[tabAccent],
+				color: cursorColor,
 			})
 		}
 		labels = append(labels, chrome{

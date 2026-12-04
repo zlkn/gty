@@ -21,7 +21,7 @@ import (
 	"gty/internal/vte"
 )
 
-// Set from the config file, which is read before the window is built. Defaults here.
+// Defaults values for config file
 var (
 	// fontFamily empty means the embedded JetBrains Mono
 	// anything else is looked up among the installed fonts.
@@ -60,9 +60,8 @@ const (
 
 	wheelLines = 3
 
-	// dimFactor darkens unfocused panes. They have no border of their own, so
-	// brightness is the whole focus cue.
-	dimFactor = 0.45
+	// dimFactor darkens unfocused panes.
+	dimFactor = 1.0
 
 	// faintMix is how far SGR 2 fades a cell's ink towards its own background. Towards the
 	// background and not towards black: on light paper darkening the ink leaves faint text
@@ -78,11 +77,6 @@ const (
 	cursorBlinkPeriod = 1200 * time.Millisecond
 )
 
-// uiScale is how many framebuffer pixels the display puts in a logical one: two on a
-// HiDPI laptop panel, one on the monitor plugged into it. Everything the window draws
-// is sized in logical units and scaled by this, so the terminal comes out the same
-// physical size on either screen. Set from the window before the first frame, and
-// again whenever it moves to a display that scales differently; see app.setScale.
 var uiScale = 1.0
 
 // px is a logical length in framebuffer pixels. A line never rounds away to nothing —

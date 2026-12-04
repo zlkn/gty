@@ -139,8 +139,8 @@ func TestLayoutBarMarksTheActive(t *testing.T) {
 		t.Errorf("the underline spans x %d..%d, the active tab %d..%d",
 			mark.rect.Min.X, mark.rect.Max.X, labels[active].rect.Min.X, labels[active].rect.Max.X)
 	}
-	if mark.color != palette[tabAccent] {
-		t.Errorf("the underline is %v, want the accent %v", mark.color, palette[tabAccent])
+	if mark.color != cursorColor {
+		t.Errorf("the underline is %v, want the cursor colour %v", mark.color, cursorColor)
 	}
 
 	for _, c := range labels[active].cells {
@@ -158,6 +158,16 @@ func TestLayoutBarMarksTheActive(t *testing.T) {
 		if l.fg != foreground {
 			t.Errorf("label %d is %v, want the plain foreground %v", i, l.fg, foreground)
 		}
+	}
+
+	// Custom cursor colour flows through to the active tab underline as well.
+	keepConfig(t)
+	tint := [4]float32{0.125, 0.733, 0.988, 1}
+	cursorTint = &tint
+	refreshTheme()
+	tintedFills, _ := layoutBar(tabs, active, bar, testCellW, testCellH)
+	if got := tintedFills[2].color; got != tint {
+		t.Errorf("with cursor tint %v the underline is %v, want them in sync", tint, got)
 	}
 }
 
